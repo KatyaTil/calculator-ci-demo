@@ -1,0 +1,33 @@
+# Имя workflow, которое будет отображаться на вкладке Actions
+name: Run Python Tests
+
+# Условие запуска: при каждом push в любую ветку
+on: [push]
+
+# Список задач (jobs)
+jobs:
+  test:
+    # Запуск на последней версии Ubuntu
+    runs-on: ubuntu-latest
+    
+    # Шаги, которые нужно выполнить
+    steps:
+      # 1. Скопировать код из репозитория на виртуальную машину
+      - name: Checkout codeS
+        uses: actions/checkout@v4
+      
+      # 2. Установить Python версии 3.11
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      # 3. Установить зависимости из requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      # 4. Запустить тесты с подробным выводом
+      - name: Run tests
+        run: pytest -v
